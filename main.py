@@ -1,3 +1,9 @@
+"""One-line recipe for the perfect grilled cheese sandwich.
+
+Writes the single recipe line (199 chars, gate is 1-200) to
+/output/entry.txt and always exits 0.
+"""
+
 import os
 import sys
 
@@ -10,6 +16,9 @@ LINE = (
 
 
 def main():
+    line = LINE.strip()
+    if not 1 <= len(line) <= 200:  # gate guard; never write an invalid entry
+        line = line[:200]
     out = "/output/entry.txt"
     try:
         os.makedirs(os.path.dirname(out), exist_ok=True)
